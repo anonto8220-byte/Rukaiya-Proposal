@@ -1,1 +1,641 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Surprise for Rukaiya ❤️</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    overflow: hidden;
+    font-family: Georgia, "Times New Roman", serif;
+    background: linear-gradient(135deg, #ffeef5, #ffdce9, #fff5f8);
+    color: #7b304c;
+}
+
+/* Floating hearts */
+.hearts {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.heart {
+    position: absolute;
+    bottom: -50px;
+    opacity: 0.22;
+    animation: floatUp linear infinite;
+    user-select: none;
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+    15% {
+        opacity: 0.22;
+    }
+    100% {
+        transform: translateY(-115vh) rotate(25deg);
+        opacity: 0;
+    }
+}
+
+/* Main */
+.container {
+    position: relative;
+    z-index: 2;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 25px;
+}
+
+.small-title {
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: #b25a76;
+    margin-bottom: 30px;
+}
+
+.gift-area {
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+.gift-area:hover {
+    transform: translateY(-7px);
+}
+
+.gift {
+    position: relative;
+    width: 155px;
+    height: 125px;
+    margin: auto;
+    filter: drop-shadow(0 18px 20px rgba(130, 45, 75, 0.18));
+}
+
+/* Gift box */
+.box {
+    position: absolute;
+    bottom: 0;
+    width: 155px;
+    height: 100px;
+    background: linear-gradient(135deg, #ef789d, #d94f7b);
+    border-radius: 5px 5px 12px 12px;
+    box-shadow: inset 0 4px 8px rgba(255,255,255,.25);
+}
+
+.box::after {
+    content: "";
+    position: absolute;
+    left: 65px;
+    top: 0;
+    width: 25px;
+    height: 100%;
+    background: rgba(255, 231, 240, 0.75);
+}
+
+/* Lid */
+.lid {
+    position: absolute;
+    top: 12px;
+    left: -8px;
+    width: 171px;
+    height: 30px;
+    background: linear-gradient(135deg, #f58bad, #db527e);
+    border-radius: 6px;
+    z-index: 4;
+    transition: transform 1s cubic-bezier(.68,-0.55,.27,1.55);
+    transform-origin: left bottom;
+}
+
+.lid::after {
+    content: "";
+    position: absolute;
+    left: 73px;
+    top: 0;
+    width: 25px;
+    height: 30px;
+    background: rgba(255, 231, 240, 0.8);
+}
+
+/* Ribbon */
+.ribbon {
+    position: absolute;
+    z-index: 5;
+    width: 25px;
+    height: 42px;
+    background: #fff0f5;
+    top: -3px;
+    left: 65px;
+    border-radius: 0 0 5px 5px;
+}
+
+.bow-left,
+.bow-right {
+    position: absolute;
+    top: -22px;
+    width: 45px;
+    height: 28px;
+    border: 7px solid #fff0f5;
+    border-radius: 50%;
+}
+
+.bow-left {
+    left: 40px;
+    transform: rotate(-20deg);
+}
+
+.bow-right {
+    left: 82px;
+    transform: rotate(20deg);
+}
+
+/* Gift text */
+.gift-label {
+    margin-top: 32px;
+    font-size: 20px;
+    font-weight: bold;
+    color: #853550;
+}
+
+.tap {
+    margin-top: 12px;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    color: #ae6079;
+}
+
+/* Proposal */
+.proposal {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    animation: reveal 1.4s ease forwards;
+}
+
+@keyframes reveal {
+    from {
+        opacity: 0;
+        transform: translateY(30px) scale(.95);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.proposal-small {
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #b65b78;
+    margin-bottom: 18px;
+}
+
+.proposal h1 {
+    font-size: clamp(42px, 10vw, 78px);
+    line-height: 1.05;
+    color: #8c3152;
+    font-weight: 500;
+    text-shadow: 0 5px 20px rgba(120,40,70,.12);
+}
+
+.name {
+    font-size: 24px;
+    margin-top: 22px;
+    color: #a43d60;
+}
+
+.from {
+    margin-top: 10px;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    color: #9c6477;
+}
+
+.buttons {
+    display: flex;
+    gap: 14px;
+    margin-top: 35px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+button {
+    border: none;
+    border-radius: 50px;
+    padding: 14px 27px;
+    font-size: 15px;
+    cursor: pointer;
+    transition: .25s ease;
+    font-family: Arial, sans-serif;
+}
+
+.yes {
+    color: white;
+    background: linear-gradient(135deg, #df5c87, #b93461);
+    box-shadow: 0 10px 25px rgba(190, 55, 95, .25);
+}
+
+.yes:hover {
+    transform: scale(1.07);
+}
+
+.think {
+    color: #9c4865;
+    background: rgba(255,255,255,.65);
+    border: 1px solid rgba(170,80,110,.15);
+}
+
+.think:hover {
+    transform: scale(1.04);
+}
+
+/* Success */
+.success {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    animation: reveal 1.2s ease forwards;
+}
+
+.success h1 {
+    font-size: clamp(48px, 12vw, 90px);
+    color: #b93663;
+}
+
+.success h2 {
+    margin-top: 10px;
+    font-size: clamp(22px, 5vw, 34px);
+    font-weight: 500;
+}
+
+.success p {
+    margin-top: 14px;
+    font-family: Arial, sans-serif;
+    color: #8d5b6d;
+}
+
+/* Celebration particles */
+.confetti {
+    position: fixed;
+    top: -20px;
+    z-index: 10;
+    pointer-events: none;
+    animation: fall linear forwards;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+/* Mobile */
+@media (max-width: 500px) {
+    .gift {
+        transform: scale(.9);
+    }
+
+    .gift-label {
+        font-size: 18px;
+    }
+
+    .proposal h1 {
+        font-size: 45px;
+    }
+
+    .buttons {
+        flex-direction: column;
+        width: 100%;
+        max-width: 230px;
+    }
+
+    button {
+        width: 100%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Background hearts -->
+<div class="hearts" id="hearts"></div>
+
+<div class="container">
+
+    <!-- HOME -->
+    <section id="home">
+
+        <div class="small-title">
+            A little something for you
+        </div>
+
+        <div class="gift-area" id="giftArea">
+
+            <div class="gift">
+
+                <div class="lid" id="lid"></div>
+
+                <div class="ribbon"></div>
+
+                <div class="bow-left"></div>
+                <div class="bow-right"></div>
+
+                <div class="box"></div>
+
+            </div>
+
+            <div class="gift-label">
+                This is for you, Rukaiya Sarkar ❤️
+            </div>
+
+            <div class="tap">
+                Tap the gift to open 🎁
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- PROPOSAL -->
+    <section class="proposal" id="proposal">
+
+        <div class="proposal-small">
+            One question for you
+        </div>
+
+        <h1>
+            Will You<br>
+            Marry Me?
+        </h1>
+
+        <div class="name">
+            Rukaiya Sarkar ❤️
+        </div>
+
+        <div class="from">
+            — Mahbub Rahman
+        </div>
+
+        <div class="buttons">
+
+            <button class="yes" id="yesButton">
+                YES ❤️
+            </button>
+
+            <button class="think" id="thinkButton">
+                Let me think 😳
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- SUCCESS -->
+    <section class="success" id="success">
+
+        <h1>YES! ❤️</h1>
+
+        <h2>
+            Mahbub Rahman × Rukaiya Sarkar
+        </h2>
+
+        <p>
+            28 December 2025 → Forever
+        </p>
+
+        <p>
+            Looks like our next chapter<br>
+            just got a little more beautiful. ❤️
+        </p>
+
+    </section>
+
+</div>
+
+
+<script>
+
+/* ================================
+   Floating hearts
+================================ */
+
+const heartContainer = document.getElementById("hearts");
+
+const heartSymbols = ["❤️", "💕", "♡", "💗", "♥"];
+
+for (let i = 0; i < 35; i++) {
+
+    const heart = document.createElement("div");
+
+    heart.className = "heart";
+
+    heart.innerText =
+        heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+
+    heart.style.left = Math.random() * 100 + "%";
+
+    heart.style.fontSize =
+        (12 + Math.random() * 20) + "px";
+
+    heart.style.animationDuration =
+        (8 + Math.random() * 10) + "s";
+
+    heart.style.animationDelay =
+        (Math.random() * 8) + "s";
+
+    heartContainer.appendChild(heart);
+}
+
+
+/* ================================
+   Gift opening
+================================ */
+
+const giftArea = document.getElementById("giftArea");
+const lid = document.getElementById("lid");
+
+const home = document.getElementById("home");
+const proposal = document.getElementById("proposal");
+
+let opened = false;
+
+giftArea.addEventListener("click", () => {
+
+    if (opened) return;
+
+    opened = true;
+
+    /* Open the lid */
+    lid.style.transform =
+        "translate(-20px, -65px) rotate(-25deg)";
+
+    /* Small delay before showing proposal */
+    setTimeout(() => {
+
+        home.style.display = "none";
+
+        proposal.style.display = "flex";
+
+        createHearts();
+
+    }, 1300);
+
+});
+
+
+/* ================================
+   Hearts from gift
+================================ */
+
+function createHearts() {
+
+    for (let i = 0; i < 18; i++) {
+
+        const h = document.createElement("div");
+
+        h.innerText = "❤️";
+
+        h.style.position = "fixed";
+        h.style.left = "50%";
+        h.style.top = "50%";
+        h.style.fontSize = (12 + Math.random() * 20) + "px";
+        h.style.pointerEvents = "none";
+        h.style.zIndex = "20";
+
+        document.body.appendChild(h);
+
+        const x =
+            (Math.random() - 0.5) * 300;
+
+        const y =
+            -80 - Math.random() * 250;
+
+        h.animate(
+            [
+                {
+                    transform: "translate(-50%, -50%) scale(.5)",
+                    opacity: 1
+                },
+                {
+                    transform:
+                        `translate(calc(-50% + ${x}px), ${y}px) scale(1.2)`,
+                    opacity: 0
+                }
+            ],
+            {
+                duration: 1200 + Math.random() * 800,
+                easing: "ease-out"
+            }
+        );
+
+        setTimeout(() => h.remove(), 2200);
+    }
+}
+
+
+/* ================================
+   Let me think
+================================ */
+
+document.getElementById("thinkButton")
+.addEventListener("click", () => {
+
+    alert(
+        "Take your time... 😳\n\n" +
+        "But just so you know...\n" +
+        "my heart already knows the answer. ❤️"
+    );
+
+});
+
+
+/* ================================
+   YES button
+================================ */
+
+document.getElementById("yesButton")
+.addEventListener("click", () => {
+
+    proposal.style.display = "none";
+
+    document.getElementById("success")
+        .style.display = "flex";
+
+    celebration();
+
+});
+
+
+/* ================================
+   Celebration
+================================ */
+
+function celebration() {
+
+    const symbols = [
+        "❤️",
+        "💕",
+        "💗",
+        "✨",
+        "💖",
+        "♥"
+    ];
+
+    for (let i = 0; i < 100; i++) {
+
+        const particle = document.createElement("div");
+
+        particle.className = "confetti";
+
+        particle.innerText =
+            symbols[Math.floor(Math.random() * symbols.length)];
+
+        particle.style.left =
+            Math.random() * 100 + "vw";
+
+        particle.style.fontSize =
+            (12 + Math.random() * 20) + "px";
+
+        particle.style.animationDuration =
+            (3 + Math.random() * 4) + "s";
+
+        particle.style.animationDelay =
+            Math.random() * 1.5 + "s";
+
+        document.body.appendChild(particle);
+
+        setTimeout(() => {
+            particle.remove();
+        }, 8000);
+    }
+}
+
+</script>
+
+</body>
+</html>
